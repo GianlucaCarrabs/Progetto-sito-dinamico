@@ -1,6 +1,7 @@
 import Hero from '../components/sections/Hero'
 import ProductExploded from '../components/sections/ProductExploded'
 import SoundSection from '../components/sections/SoundSection'
+import SoundVisualizer3D from '../components/sections/SoundVisualizer3D'
 import Gallery from '../components/sections/Gallery'
 import Specs from '../components/sections/Specs'
 import GlobalMap from '../components/sections/GlobalMap'
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <ProductExploded />
       <SoundSection />
+      <SoundVisualizer3D />
       <Gallery />
       <Specs />
       <GlobalMap />

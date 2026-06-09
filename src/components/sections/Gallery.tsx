@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
+const FEATURED_IMG = 'https://d8j0ntlcm91z4.cloudfront.net/user_3EoLLgW1tMES0sSKJC30Gqk5eD2/hf_20260609_201545_28884fd9-8243-40e2-a5e3-d011002e5074.png'
+
 const PRODUCTS = [
   { id: 1, name: 'S1 Over-Ear', category: 'Headphones', price: '€449', color: '#1a1a1a', accent: '#c8a96e', badge: 'Bestseller' },
   { id: 2, name: 'A3 True Wireless', category: 'Earbuds', price: '€249', color: '#0f0f0f', accent: '#8ab4f8', badge: 'New' },
@@ -121,6 +123,35 @@ export default function Gallery() {
             <h2 className="font-display text-4xl md:text-6xl font-bold text-[#f0ece4]">Every Form.<br />Every Function.</h2>
           </div>
           <p className="text-[#8a8580] max-w-xs leading-relaxed">Six product lines. One obsession with sound.</p>
+        </motion.div>
+
+        {/* AI-generated featured banner */}
+        <motion.div
+          className="relative overflow-hidden mb-px"
+          style={{ height: 'clamp(240px, 35vw, 480px)' }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, margin: '-10%' }}
+        >
+          <img
+            src={FEATURED_IMG}
+            alt="SONARA S1 – AI generated product render"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.2) 50%, transparent 100%)' }} />
+          <div className="absolute inset-0 flex flex-col justify-center px-10 md:px-16">
+            <p className="text-xs tracking-[0.4em] uppercase text-[#c8a96e] mb-3">Hero Model</p>
+            <h3 className="font-display text-3xl md:text-5xl font-bold text-[#f0ece4] mb-2">SONARA S1</h3>
+            <p className="text-[#8a8580] text-sm md:text-base max-w-xs mb-6">The flagship over-ear. Engineered for silence. Built to last.</p>
+            <motion.button
+              className="self-start px-6 py-3 bg-[#c8a96e] text-[#0a0a0a] text-xs tracking-[0.2em] uppercase font-bold"
+              whileHover={{ scale: 1.04, backgroundColor: '#e8c98e' }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Shop Now — €449
+            </motion.button>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-px bg-[rgba(255,255,255,0.04)]">
